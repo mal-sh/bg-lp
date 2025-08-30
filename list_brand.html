@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Your Brand | LicenseHub</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --accent: #7c3aed;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+            --radius-md: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 1.2rem 2rem;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(37, 99, 235, 0.08);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 5rem 2rem 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Steps */
+        .steps {
+            padding: 4rem 2rem;
+            background: var(--white);
+        }
+
+        .steps-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .step-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .step p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Benefits */
+        .benefits {
+            padding: 5rem 2rem;
+            background: var(--light);
+        }
+
+        .benefits-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .benefit h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+        }
+
+        /* Form */
+        .form-section {
+            padding: 5rem 2rem;
+            background: var(--white);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--light);
+            padding: 3rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            padding: 0.9rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .form-container {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-network-wired"></i>
+                <span>LicenseHub</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="explore_brands.html">Explore</a></li>
+                    <li><a href="#" class="active">List Your Brand</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-outline">Log In</button>
+                <button class="btn btn-primary">Join Free</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container text-center">
+            <h1>List Your Brand & Grow Globally</h1>
+            <p>Join 500+ brands licensing their IP through LicenseHub. Reach qualified licensees, expand your market, and monetize your brand — the smart way.</p>
+        </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="steps">
+        <div class="steps-container text-center">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Simple, secure, and supported from start to launch.</p>
+            <div class="step-list">
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3>Submit Your Brand</h3>
+                    <p>Fill out a quick form with your brand details, category, and licensing goals.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Get Verified</h3>
+                    <p>Our team reviews your brand for authenticity and market fit.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Go Live</h3>
+                    <p>Your brand appears in our marketplace for thousands of licensees to discover.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Close Deals</h3>
+                    <p>We connect you with serious applicants and support negotiations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+        <div class="benefits-container">
+            <h2 class="section-title">Why List With Us?</h2>
+            <p class="section-subtitle">We don’t just list brands — we help you grow.</p>
+            <div class="benefits-grid">
+                <div class="benefit">
+                    <h3>Global Exposure</h3>
+                    <p>Reach licensees in 120+ countries actively searching for new brands.</p>
+                </div>
+                <div class="benefit">
+                    <h3>Verified Applicants</h3>
+                    <p>We pre-screen applicants to ensure they’re serious and capable.</p>
+                </div>
+                <div class="benefit">
+                    <h3>Legal & Contract Support</h3>
+                    <p>Access templates and legal experts to finalize agreements safely.</p>
+                </div>
+                <div class="benefit">
+                    <h3>Zero Upfront Fees</h3>
+                    <p>List your brand for free. We only earn when you do.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form -->
+    <section class="form-section">
+        <div class="form-container">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--dark);">Submit Your Brand</h2>
+            <form id="brandForm">
+                <div class="form-group">
+                    <label for="brandName">Brand Name</label>
+                    <input type="text" id="brandName" name="brandName" placeholder="e.g. EcoVibe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="apparel">Apparel & Fashion</option>
+                        <option value="food">Food & Beverage</option>
+                        <option value="tech">Technology & Electronics</option>
+                        <option value="entertainment">Entertainment & Media</option>
+                        <option value="sports">Sports & Fitness</option>
+                        <option value="beauty">Health & Beauty</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="website">Official Website</label>
+                    <input type="url" id="website" name="website" placeholder="https://www.ecovibe.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="region">Available Regions</label>
+                    <select id="region" name="region" required>
+                        <option value="worldwide">Worldwide</option>
+                        <option value="north-america">North America</option>
+                        <option value="europe">Europe</option>
+                        <option value="asia">Asia-Pacific</option>
+                        <option value="middle-east">Middle East & Africa</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Brand Description</label>
+                    <textarea id="description" name="description" placeholder="Tell us about your brand, audience, and why it's great for licensing..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactEmail">Contact Email</label>
+                    <input type="email" id="contactEmail" name="contactEmail" placeholder="you@brand.com" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Brand for Review</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>LicenseHub</h3>
+                <p>The trusted ecosystem for brand licensing. Connecting innovation with iconic brands.</p>
+            </div>
+            <div class="footer-section">
+                <h3>For Brands</h3>
+                <ul class="footer-links">
+                    <li><a href="list_brand.html"><i class="fas fa-chevron-right"></i> List Your Brand</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Brand Dashboard</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Success Stories</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>For Licensees</h3>
+                <ul class="footer-links">
+                    <li><a href="explore_brands.html"><i class="fas fa-chevron-right"></i> Explore Opportunities</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Partner Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>brands@licensehub.com</p>
+                <p>+1 (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 LicenseHub. All rights reserved. | Your brand, your legacy, our platform.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('brandForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const brandName = document.getElementById('brandName').value;
+            alert(`Thank you! Your brand "${brandName}" has been submitted successfully. We’ll review it within 2 business days.`);
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
